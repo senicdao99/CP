@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 2025 Christmas Party</title>
+    
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Body and Base Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #333;
+            /* Solid light background color for main body */
+            background-color: #f8f8f8; 
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: #333;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 0.5em;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            margin-bottom: 0.8em;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header/Hero Section - Background for the *entire* top area */
+        .hero-section {
+            position: relative;
+            /* Now a subtle, dark festive background */
+            background: linear-gradient(to bottom, #300000, #100000); 
+            color: white;
+            text-align: center;
+            padding: 150px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.4); /* General dark overlay */
+        }
+
+        /* Hero Content - Jose Mari Chan Image Background */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            border: 2px solid white;
+            max-width: 600px;
+            margin-bottom: -50px;
+            /* NEW IMAGE BACKGROUND APPLIED HERE */
+            background: url('uploaded:image_03a1c1.png-92947f6e-a2e7-44c4-b9c3-061b6ed44966') no-repeat center center/cover;
+            /* Add a strong, dark overlay to keep the white text readable over the bright image */
+            box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.6); 
+            border-radius: 4px; 
+        }
+
+        .hero-content h1 {
+            font-size: 3em;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5em;
+        }
+
+        .scroll-down-arrow {
+            display: block;
+            margin-top: 40px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-down-arrow svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* Info Section (WHAT, WHEN, WHERE) */
+        .info-section {
+            background-color: white;
+            padding: 80px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .rsvp-text {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #A01010; /* Festive Red */
+            margin-bottom: 40px;
+        }
+
+        .info-block-wrapper {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap; 
+            gap: 20px;
+        }
+
+        .info-block {
+            flex-basis: 30%; 
+            min-width: 250px; 
+            padding: 20px;
+            background-color: #fff; 
+            margin: 10px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 8px; 
+        }
+
+        .info-block h2 {
+            font-size: 1.4em;
+            color: #A01010;
+            margin-bottom: 0.5em;
+        }
+        
+        /* Description & Attire Sections */
+        .description-section, .attire-section {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: white; 
+            margin: 20px auto;
+            max-width: 960px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .description-section p, .attire-section p {
+            max-width: 800px;
+            margin: 1em auto;
+        }
+
+        /* Gallery Section remains hidden */
+        .gallery-section {
+            display: none; 
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+        /* NEW: Styles for Gemini Feature */
+        .gemini-btn {
+            background-color: #A01010; /* Festive Red */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 4px #7a0c0c;
+        }
+
+        .gemini-btn:hover {
+            background-color: #7a0c0c;
+        }
+
+        .gemini-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px #7a0c0c;
+        }
+        
+        .suggestions-output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff0f0; /* Light red/pink background */
+            border-left: 5px solid #A01010;
+            text-align: left;
+            border-radius: 4px;
+        }
+        
+        /* Ensure code/pre blocks inside output look clean */
+        .suggestions-output pre {
+            white-space: pre-wrap;
+            font-family: inherit;
+            margin: 0;
+        }
+
+        .suggestions-output p {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5em;
+        }
+        
+        /* Style for copyable text - not needed here but kept for context */
+        .copyable-text {
+            font-size: 1.1em;
+            padding: 10px;
+            background-color: #ffffff;
+            border: 1px solid #A01010;
+            cursor: copy;
+            user-select: all;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        .copy-success {
+            background-color: #d1ffd1; /* Light green on copy */
+            border-color: #008000;
+            transition: all 0.2s;
+        }
+
+        .loading-message {
+            color: #A01010;
+            font-style: italic;
+        }
+
+        /* ----------------------------------- */
+        /* MEDIA QUERIES FOR RESPONSIVENESS */
+        /* ----------------------------------- */
+
+        /* Tablet (max-width: 768px) */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-section {
+                min-height: 350px;
+                padding: 100px 20px;
+            }
+
+            .hero-content {
+                margin-bottom: -50px;
+                padding: 15px;
+            }
+            
+            .info-block-wrapper {
+                flex-direction: column; 
+                align-items: center;
+            }
+
+            .info-block {
+                flex-basis: 100%;
+                min-width: unset;
+                max-width: 400px;
+            }
+        }
+
+        /* Mobile (max-width: 576px) */
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .hero-section {
+                min-height: 300px;
+            }
+
+            .info-section {
+                padding-top: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Come and join us at Our 2025 Christmas Party</h1>
+            <p>December 20th 2025</p>
+            <a href="#details" class="scroll-down-arrow">
+                <!-- Simple white arrow icon for scrolling down -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 18L6 12M12 18L18 12M12 18V6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section id="details" class="info-section">
+            <div class="container">
+                <p class="rsvp-text">Please **RSVP by November 20th**</p>
+
+                <div class="info-block-wrapper">
+                    <div class="info-block">
+                        <h2>WHAT</h2>
+                        <p>Christmas Party</p>
+                    </div>
+
+                    <div class="info-block">
+                        <h2>WHEN</h2>
+                        <p>6:30 pm - Late</p>
+                        <p>December 20th 2025</p>
+                    </div>
+
+                    <div class="info-block">
+                        <h2>WHERE</h2>
+                        <p>TBD (Details coming soon!)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="description-section">
+            <div class="container">
+                <h2>Get Ready for a Festive Evening!</h2>
+                <p>The countdown is on! We are just a short time away from our highly anticipated and annual Christmas party!</p>
+                <p>Prepare for a fun-filled night of delicious food, great music, fantastic company, and an amazing atmosphere at our planned location. This is your chance to unwind, laugh, relax, and celebrate a successful year.</p>
+
+                <!-- NEW LLM Feature 2 UI: Playlist Suggestions -->
+                <button id="generate-playlist-btn" class="gemini-btn">
+                    🎶 ✨ Generate Playlist Starter
+                </button>
+                <div id="playlist-suggestions" class="suggestions-output" style="text-align: left; margin-top: 30px;">
+                    <!-- Results displayed here -->
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="attire-section">
+            <div class="container">
+                <h2>Recommended Attire</h2>
+                <p>More info coming your way!</p>
+                <p>We want you to feel comfortable and confident, so wear something that makes you feel great. Whether that's your favorite festive outfit, elegant evening wear, or just something you love, you'll fit right in! Be festive, be merry, just make it yours!</p>
+                
+                <!-- EXISTING LLM Feature 1 UI: Theme Ideas -->
+                <button id="generate-theme-btn" class="gemini-btn">
+                    ✨ Generate Theme Ideas
+                </button>
+                <div id="attire-suggestions" class="suggestions-output">
+                    <!-- Results displayed here -->
+                </div>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Your Company/Organization. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script type="module">
+        // Gemini API configuration
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=";
+        const apiKey = ""; // API key is provided by the environment
+
+        // Helper function for exponential backoff
+        async function fetchWithBackoff(url, options, maxRetries = 5, delay = 1000) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429) { // Not a rate limit error, proceed
+                        return response;
+                    }
+                    console.log(`Rate limit hit (429). Retrying in ${delay}ms...`);
+                } catch (error) {
+                    console.error('Fetch failed, may not be 429:', error);
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2; // Exponential increase
+            }
+            throw new Error("Failed to fetch from API after multiple retries.");
+        }
+        
+        // --- Copy to Clipboard Utility ---
+        function copyToClipboard(textToCopy, element) {
+            // Use execCommand for broader compatibility in iFrames
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                // Visual feedback
+                element.classList.add('copy-success');
+                setTimeout(() => {
+                    element.classList.remove('copy-success');
+                }, 1000);
+            } catch (err) {
+                console.error('Copy failed:', err);
+                // Fallback to simpler method if execCommand fails
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // --- Feature 1: Generate Theme Ideas (Attire Section) ---
+        document.getElementById('generate-theme-btn').addEventListener('click', generateThemeIdeas);
+
+        async function generateThemeIdeas() {
+            const outputDiv = document.getElementById('attire-suggestions');
+            const button = document.getElementById('generate-theme-btn');
+
+            // Set loading state
+            outputDiv.innerHTML = '<p class="loading-message">Generating festive themes... please wait.</p>';
+            button.disabled = true;
+
+            const userQuery = "Generate 3 unique and creative theme concepts for a Christmas party, along with a brief description for each. Output the result in a JSON array format.";
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: "You are a professional party planner. Generate creative, modern, and engaging Christmas party theme ideas." }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                "themeName": { "type": "STRING", "description": "The catchy name of the theme." },
+                                "description": { "type": "STRING", "description": "A brief, one-sentence description of the theme and required attire." }
+                            },
+                            "propertyOrdering": ["themeName", "description"]
+                        }
+                    }
+                }
+            };
+            
+            try {
+                const response = await fetchWithBackoff(API_URL + apiKey, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const jsonText = candidate.content.parts[0].text;
+                    const parsedThemes = JSON.parse(jsonText);
+                    
+                    let html = '<p><strong>Fresh Theme Ideas:</strong></p>';
+                    
+                    if (Array.isArray(parsedThemes) && parsedThemes.length > 0) {
+                        parsedThemes.forEach(theme => {
+                            html += `
+                                <p><strong>${theme.themeName}:</strong> ${theme.description}</p>
+                            `;
+                        });
+                    } else {
+                        html += '<p>Error: Could not parse theme ideas. Please try again.</p>';
+                    }
+
+                    outputDiv.innerHTML = html;
+
+                } else {
+                    outputDiv.innerHTML = '<p class="loading-message">Error: Could not generate content. Response was incomplete.</p>';
+                }
+
+            } catch (error) {
+                console.error("Gemini API call failed:", error);
+                outputDiv.innerHTML = '<p class="loading-message">Error: Failed to connect to the party planner service.</p>';
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        // --- Feature 2: Generate Playlist Suggestions (Description Section) ---
+        document.getElementById('generate-playlist-btn').addEventListener('click', generatePlaylistSuggestions);
+
+        async function generatePlaylistSuggestions() {
+            const outputDiv = document.getElementById('playlist-suggestions');
+            const button = document.getElementById('generate-playlist-btn');
+
+            // Set loading state
+            outputDiv.innerHTML = '<p class="loading-message">Curating the perfect festive soundtrack... please wait.</p>';
+            button.disabled = true;
+
+            const userQuery = "Generate a party-ready Christmas playlist with 7 songs/artists, ensuring a mix of upbeat, classic, and modern festive tracks. Output the result in a numbered list format.";
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: "You are a world-class DJ and party music curator. You must generate 7 songs perfect for a high-energy Christmas party." }]
+                },
+            };
+            
+            try {
+                const response = await fetchWithBackoff(API_URL + apiKey, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (text) {
+                    // Use <pre> to maintain the numbered list formatting from the API response
+                    outputDiv.innerHTML = `<p><strong>Your Festive Playlist Starter:</strong></p><pre>${text}</pre>`;
+                } else {
+                    outputDiv.innerHTML = '<p class="loading-message">Error: Could not generate content. Response was incomplete.</p>';
+                }
+
+            } catch (error) {
+                console.error("Gemini API call failed:", error);
+                outputDiv.innerHTML = '<p class="loading-message">Error: Failed to connect to the music curator service.</p>';
+            } finally {
+                button.disabled = false;
+            }
+        }
+    </script>
+    
+    <script async type='text/javascript' src='https://static.klaviyo.com/onsite/js/QZWR3M/klaviyo.js?company_id=QZWR3M'></script>
+    <script type="text/javascript"> 
+    //Initialize Klaviyo object on page load
+    !function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();
+    </script>
+    
+</body>
+</html>

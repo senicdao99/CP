@@ -1,0 +1,357 @@
+body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f8f8; 
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: #333;
+            text-align: center;
+        }
+
+        h1 { font-size: clamp(2em, 5vw, 2.8em); margin-bottom: 0.5em; line-height: 1.2; }
+        h2 { font-size: clamp(1.5em, 4vw, 1.8em); margin-bottom: 0.8em; }
+        p { margin-bottom: 1em; }
+        a { color: inherit; text-decoration: none; }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .gemini-btn {
+            /* Ensures large touch target */
+            background-color: #A01010; 
+            color: white;
+            border: none;
+            padding: 12px 25px; /* Slightly larger padding for better touch interaction */
+            margin-top: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            border-radius: 6px; /* Slightly more rounded */
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 4px #7a0c0c;
+            font-weight: 700;
+        }
+
+        .gemini-btn:hover {
+            background-color: #7a0c0c;
+        }
+
+        .gemini-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px #7a0c0c;
+        }
+        
+        .suggestions-output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff0f0; 
+            border-left: 5px solid #A01010;
+            text-align: left;
+            border-radius: 4px;
+        }
+        
+        .suggestions-output pre {
+            white-space: pre-wrap;
+            font-family: inherit;
+            margin: 0;
+        }
+
+        .loading-message {
+            color: #A01010;
+            font-style: italic;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+        
+        /* ==================================== */
+        /* FIXED NAVIGATION MENU STYLES         */
+        /* ==================================== */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: #300000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            height: 60px; /* Fixed height for consistent padding */
+        }
+
+        .nav-container {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 100%;
+        }
+
+        .nav-title {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2em;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex-grow: 1;
+            margin-right: 15px;
+        }
+
+        /* Menu Toggle Button (Hamburger) */
+        #menu-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            height: 28px; /* Slightly larger touch target */
+            width: 34px; /* Slightly larger touch target */
+        }
+
+        .menu-line {
+            width: 100%;
+            height: 3px;
+            background-color: white;
+            transition: all 0.3s ease-in-out;
+            border-radius: 2px;
+        }
+
+        /* Navigation Overlay */
+        #nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 999;
+            display: none; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        #nav-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .nav-link {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2em, 8vw, 3em); /* Responsive font size */
+            color: white;
+            padding: 15px 0;
+            margin: 10px 0;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #A01010; 
+        }
+
+        /* Padding fix for fixed nav bar: Body content starts below the fixed header */
+        .page-content {
+            padding-top: 60px; /* Matches fixed header height */
+        }
+
+
+        /* ==================================== */
+        /* HOME PAGE STYLES                     */
+        /* ==================================== */
+        .hero-section {
+            position: relative;
+            background: linear-gradient(to bottom, #300000, #100000); 
+            color: white;
+            text-align: center;
+            padding: 120px 20px 150px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.4); 
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            border: 2px solid white;
+            max-width: 600px;
+            margin-bottom: -50px;
+            background: url('uploaded:image_03a1c1.png-92947f6e-a2e7-44c4-b9c3-061b6ed44966') no-repeat center center/cover;
+            box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.6); 
+            border-radius: 4px; 
+        }
+
+        .info-section {
+            padding: 80px 0 40px;
+            text-align: center;
+            margin-top: -50px; /* Pulls content up over the hero margin */
+            position: relative;
+            z-index: 5;
+            background-color: #f8f8f8;
+        }
+
+        /* NEW CLASS for deadline notice */
+        .deadline-notice {
+            text-align: center;
+            margin-bottom: 40px; /* Maintains vertical spacing */
+        }
+        
+        .rsvp-deadline {
+            font-size: 1.1em;
+            font-weight: 400;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .info-block-wrapper {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            flex-wrap: wrap; /* Allows wrapping on smaller screens */
+            margin-top: 30px;
+        }
+
+        .info-block {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            flex: 1 1 250px; /* Flexible width for responsiveness */
+            min-width: 250px;
+            text-align: center;
+        }
+        
+        .description-section, .attire-section {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* ==================================== */
+        /* SCHEDULE PAGE STYLES                 */
+        /* ==================================== */
+
+        .schedule-hero { 
+            position: relative;
+            background: linear-gradient(to bottom, #300000, #100000); 
+            color: white;
+            text-align: center;
+            padding: 120px 20px 40px; /* Adjusted padding */
+            box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.4); 
+            background-image: url('uploaded:image_63f479.jpg-de1477e8-d66e-4391-a98c-7c53131eef5e');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .schedule-intro {
+            text-align: center;
+            font-size: 1.1em;
+            margin: 40px 0;
+            font-style: italic;
+        }
+
+        .schedule-item {
+            display: flex;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background-color: white;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            align-items: flex-start;
+        }
+
+        .time-block {
+            flex-basis: 30%;
+            min-width: 120px;
+            padding: 20px;
+            background-color: #f0f0f0;
+            color: #333;
+            font-weight: 700;
+            text-align: right;
+            border-right: 3px solid #A01010;
+        }
+
+        .time-block h3 {
+            margin: 0;
+            font-size: 1.1em;
+            color: #A01010;
+            text-align: right;
+        }
+
+        .details-block {
+            flex-grow: 1;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .details-block h4 {
+            margin-top: 0;
+            color: #333;
+            text-align: left;
+            font-size: 1.4em;
+        }
+
+        /* ==================================== */
+        /* MEDIA QUERIES FOR RESPONSIVENESS     */
+        /* ==================================== */
+
+        /* Tablet and Mobile adjustments */
+        @media (max-width: 768px) {
+            .hero-section { min-height: 350px; padding-top: 100px; padding-bottom: 100px; }
+            .hero-content { margin-bottom: 0; padding: 15px; }
+            
+            .info-block-wrapper { flex-direction: column; align-items: center; }
+            .info-block { flex-basis: 100%; min-width: 90%; max-width: 400px; }
+        }
+
+        /* Pure Mobile adjustments */
+        @media (max-width: 600px) {
+            .nav-title { font-size: 1em; } 
+
+            /* Schedule Mobile View */
+            .schedule-item { flex-direction: column; text-align: center; }
+            
+            .time-block {
+                flex-basis: auto;
+                text-align: center;
+                border-right: none;
+                border-bottom: 3px solid #A01010;
+                padding-right: 20px;
+                padding-bottom: 15px;
+                margin-bottom: 0;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .time-block h3 {
+                 text-align: center;
+            }
+            
+            .details-block { padding-left: 20px; text-align: center; }
+            .details-block h4 { text-align: center; }
+            
+            .schedule-hero { padding-top: 80px; } /* Slightly less padding needed on smaller hero for visual balance */
+        }
